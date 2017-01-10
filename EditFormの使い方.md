@@ -17,8 +17,29 @@ Vue.js で SPA として実装する場合はこのようなものは不要な�
 - resources/assets/js/mixin
   - editMixin.js
     - 更新の流れを処理するイベントなどを追加するミックスイン
- 
 
+## webpackの設定
+エントリーに edit-page.js を加えます。
+
+```javascript
+var webpack = require('webpack');
+
+module.exports = {
+    entry: {
+        app: './resources/assets/js/app',
+        'edit-page': './resources/assets/js/edit-page',
+    },
+    output: {
+        filename: '[name].js'
+    },
+    plugins: [
+        new webpack.optimize.CommonsChunkPlugin({
+            names: ['common-asset']
+        })
+    ]
+};
+```
+ 
 
 # 使い方
 ## HTMLに組み込むVueオブジェクトに mixin を追加
@@ -30,18 +51,27 @@ require('./components/EditForm');
 var editMixin = require('./mixin/editMixin');
 
 var UserSetting = new Vue({
-    el: '#user-setting',
+    el: '#edit-page',
     mixins: [editMixin],
 });
 ```
 
 ## Blade テンプレートへの組み込み
 ### フォーム
-変更する input を edit-form で囲みます。 edit-form には、 id を指定しておきます。 csrf_field を Laravel に挿入してもらう必要があるので、その宣言も忘れずに。
+変更する input を edit-form で囲みます。さらに、その edit-form の外側を edit-page という id の div タグで囲みます。 edit-form には、 id を指定しておきます。 csrf_field を Laravel に挿入してもらう必要があるので、その宣言も忘れずに。
 
 ```html
+        <div id="edit-page" class="col-md-12">
             <edit-form id="update-user-form">
                 {{ csrf_field() }}
+```
+
+最後の部分に、 edit-page.js の読み込みを追加します。
+
+```html
+@section('scripts')
+<script type="text/javascript" src="./js/edit-page.js"></script>
+@endsection
 ```
 
 ### テキストボックス
