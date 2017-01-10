@@ -12,11 +12,15 @@ Vue.js で SPA として実装する場合はこのようなものは不要な�
     - 変更内容を送信するための edit-form コンポーネント。このコンポーネントで他の必要なコンポーネントを読み込む
   - EditText.js
     - 変更を監視する初期値を指定できる edit-text コンポーネント
+  - EditRadio.js
+    - 変更を監視する初期値を指定できる edit-radio コンポーネント
   - Modal.vue
     - モーダルダイアログのテンプレート modal
 - resources/assets/js/mixin
   - editMixin.js
     - 更新の流れを処理するイベントなどを追加するミックスイン
+  - editElement.js
+    - EditTextやEditRadioで共通する処理をまとめたミックスイン
 
 ## webpackの設定
 エントリーに edit-page.js を加えます。
