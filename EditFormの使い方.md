@@ -86,7 +86,7 @@ var UserSetting = new Vue({
 ```html
 <label for="user-name" class="col-md-4 control-label">ユーザー名</label>
 <div class="col-md-6">
-    <edit-text text-id="user-name" init-value="{{Auth::user()->name}}" maxlength='255' size='20' @change="onChanged" required autofocus>
+    <edit-text text-id="user-name" init-value="{{Auth::user()->name}}" maxlength='255' size='20' @data-change="onChanged" required autofocus>
     </edit-text>
 </div>
 ```
@@ -95,6 +95,7 @@ var UserSetting = new Vue({
 - data-label: モーダルに表示する項目名。省略すると、labelがあればその文字を、なければidを項目名として表示する
 - maxlength: 最大入力文字数。省略すると255
 - size: テキストボックスの幅。省略すると20
+- @data-change: データが変更された時に発行されるイベント。onChangedの呼び出しを宣言する
 - required: 指定すると、その text 欄は必須項目になる
 - autofocus: 指定すると、ページが表示された時に、その text 欄にカーソルが移る
 
